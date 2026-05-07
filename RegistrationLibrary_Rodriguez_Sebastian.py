@@ -26,7 +26,30 @@ def calculate_distances_and_correspondences(
 
 def calculate_best_fit_transform(source, target, correspondances):
     
-    return 
+    source_correspondances = source[correspondances[:, 0]]
+    target_correspondances = target[correspondances[:, 1]]
+
+    centroid_source = np.mean(source_correspondances, axis=0)
+    centroid_target = np.mean(target_correspondances, axis=0)
+
+    source_centered = source_correspondances - centroid_source
+    target_centered = target_correspondances - centroid_target
+
+    covariance_matrix = source_centered.T @ target_centered
+    left_singular, _, right_singular_T = np.linalg.svd(covariance_matrix)
+    rotation_matrix = right_singular_T.T @ left_singular.T
+    
+    if np.linalg.det(rotation_matrix) < 0:
+        right_singular_T[-1, :] *= -1
+        rotation_matrix = right_singular_T.T @ left_singular.T
+    translation = centroid_target -rotation_matrix @ centroid_source
+
+    dimension = rotation_matrix.shape[0]
+    iteration_transformation = np.eye(dimension + 1)
+    iteration_transformation[:dimension, :dimension] = rotation_matrix
+    iteration_transformation[:dimension, dimension] = translation
+    
+    return iteration_transformation 
 
     
 def transform_points(points, transformation):
