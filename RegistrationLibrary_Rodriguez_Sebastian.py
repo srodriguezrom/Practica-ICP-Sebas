@@ -66,7 +66,11 @@ def transform_points(points, transformation):
 
 def calculate_rmse(distances):
 
-    return 
+    squared_distances = distances**2
+    mse = np.mean(squared_distances)
+    rmse = np.sqrt(mse)
+    
+    return rmse 
 
 def icp(target, source,
         max_correspondance_distance = 1000,
