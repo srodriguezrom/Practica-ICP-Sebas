@@ -3,8 +3,26 @@ import numpy as np
 def calculate_distances_and_correspondences(
         target, source,
         max_correspondance_distance):
+    
+    correspondances = []
+    distances = []
+
+    for source_index, source_point in enumerate(source):
+        distance_to_target = np.linalg.norm(target - source_point, axis=1)
+        nearest_target_index = np.argmin(distance_to_target)
+        smallest_distance = distance_to_target[nearest_target_index]
         
-    return 
+        if smallest_distance < max_correspondance_distance:
+            correspondances.append([source_index, nearest_target_index])
+            distances.append(smallest_distance)
+    
+    if len(correspondances) == 0:
+        raise ValueError(
+            "No correspondences found. Consider increasing "
+            "max_correspondence_distance."
+        )
+
+    return np.array(distances), np.array(correspondances) 
 
 def calculate_best_fit_transform(source, target, correspondances):
     
