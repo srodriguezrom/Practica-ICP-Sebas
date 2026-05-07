@@ -1,7 +1,7 @@
 import numpy as np
 import matplotlib.pyplot as plt
 import matplotlib.animation as animation
-import RegistrationLibrary_Sacristan_Pablo as RegistrationLibrary
+import RegistrationLibrary_Rodriguez_Sebastian as RegistrationLibrary
 import trimesh
 import time
 
