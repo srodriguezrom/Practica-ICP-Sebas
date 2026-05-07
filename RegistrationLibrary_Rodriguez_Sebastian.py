@@ -73,9 +73,9 @@ def calculate_rmse(distances):
     return rmse 
 
 def icp(target, source,
-        max_correspondance_distance = 1000,
-        max_iterations = 4,
-        metric_delta_threshold = 1e-20):
+        max_correspondance_distance = 20,
+        max_iterations = 50,
+        metric_delta_threshold = 1e-5):
     src = source.copy()
     prev_metric = float('inf')
     history = []
