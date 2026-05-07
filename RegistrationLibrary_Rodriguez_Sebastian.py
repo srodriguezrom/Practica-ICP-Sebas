@@ -54,7 +54,14 @@ def calculate_best_fit_transform(source, target, correspondances):
     
 def transform_points(points, transformation):
     
-    return 
+    ones = np.ones((points.shape[0], 1))
+    points_homogeneous = np.column_stack([points, ones])
+    
+    points_transformed = (transformation @ points_homogeneous.T).T
+    
+    points_transformed = points_transformed[:, :points.shape[1]]
+    
+    return points_transformed
 
 
 def calculate_rmse(distances):
